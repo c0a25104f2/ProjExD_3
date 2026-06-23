@@ -166,6 +166,8 @@ def main():
 
     #演習問題１
     score = Score((100,600))
+    #演習問題２
+    multibeam = []
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
@@ -175,7 +177,8 @@ def main():
                 return
             if event.type == pg.KEYDOWN and event.key == pg.K_SPACE:
                 # スペースキー押下でBeamクラスのインスタンス生成
-                beam = Beam(bird)            
+                beam = Beam(bird)
+                multibeam.append(beam)            
         screen.blit(bg_img, [0, 0])
         
         for bomb in bombs:
@@ -193,17 +196,20 @@ def main():
         #ビームで爆弾を打ち落としたら
         score.updat(screen)
         for i, bomb in enumerate(bombs):
-            if beam is not None:
-                if beam.rct.colliderect(bomb.rct):
-                    bird.change_img(6, screen)
-                    beam = None
-                    bombs[i] = None
-                    #演習課題１
-                    score.ti += 1
-                    score.updat(screen)
-                    pg.display.update()
+            for j, beam in enumerate(multibeam):
+                if beam is not None:
+                    if beam.rct.colliderect(bomb.rct):
+                        bird.change_img(6, screen)
+                        multibeam[j] = None
+                        bombs[i] = None
+                        #演習課題１
+                        score.ti += 1
+                        score.updat(screen)
+                        pg.display.update()
         bombs = [bomb for bomb in bombs if bomb is not None]
-
+        #演習課題２
+        multibeam = [beam for beam in multibeam if beam is not None]
+        
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
