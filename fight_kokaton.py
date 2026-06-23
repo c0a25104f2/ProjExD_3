@@ -192,6 +192,7 @@ def main():
 
         #ビームで爆弾を打ち落としたら
         score.updat(screen)
+        
         for i, bomb in enumerate(bombs):
             if beam is not None:
                 if beam.rct.colliderect(bomb.rct):
