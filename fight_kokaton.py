@@ -96,7 +96,7 @@ class Beam:
         self.img = pg.image.load(f"fig/beam.png")
         self.rct = self.img.get_rect()
         self.rct.center = bird.rct.center #こうかとんの中心縦座標
-        self.rct.left = bird.rct.right #こうかとんの右座標
+        self.rct.left =  bird.rct.right #こうかとんの右座標
         self.vx, self.vy = +5, 0
 
     def update(self, screen: pg.Surface):
@@ -166,9 +166,12 @@ def main():
                 time.sleep(1)
                 return
 
+        #ビームで爆弾を打ち落としたら
         if bomb is not None:
             if beam is not None:
                 if beam.rct.colliderect(bomb.rct):
+                    bird.change_img(6, screen)
+                    pg.display.update()
                     beam = None
                     bomb = None
 
